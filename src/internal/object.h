@@ -1,7 +1,7 @@
 #ifndef OBJECT_H
 #define OBJECT_H
 
-#include "math.h"
+#include "vector.h"
 
 typedef struct Object
 {

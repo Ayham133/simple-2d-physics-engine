@@ -6,8 +6,10 @@
  * updated date: 07/12/2026
  */
 
-#ifndef MATH_H
-#define MATH_H
+#ifndef VECTOR_H
+#define VECTOR_H
+
+#define ZERO_VECTOR (Vector){.x = 0.0f, .y = 0.0f}
 
 #ifdef __cplusplus
 extern "C" {
@@ -98,4 +100,5 @@ extern "C" {
 #ifdef __cplusplus
 }
 #endif
-#endif // !MATH_H
+
+#endif

@@ -1,6 +1,6 @@
 #include <math.h>
 
-#include "internal/math.h"
+#include "internal/vector.h"
 
 /**
  * @brief add two vector and return the resulting vector
@@ -64,9 +64,9 @@ Vector vector_mult_scalar(Vector vector, float scalar)
  */
 float vector_magnitude (Vector vector)
 {
-    float squared_x = pow(vector.x, 2.0f);
-    float squared_y = pow(vector.y, 2.0f);
-    float magnitude =  sqrt((squared_x + squared_y));
+    float squared_x = vector.x * vector.x;
+    float squared_y = vector.y * vector.y;
+    float magnitude =  sqrtf((squared_x + squared_y));
 
     return magnitude;
 }
@@ -81,11 +81,16 @@ float vector_magnitude (Vector vector)
  *
  * @note this function will return zero (0.0f), if the passed vectors are both zero-vectors.
  */
-float vector_dot_product(Vector vector1, Vector vector2);
+float vector_dot_product(Vector vector1, Vector vector2)
+{
+    float result = (vector1.x * vector2.x) + (vector1.y * vector2.y);
+
+    return result;
+}
 
 /**
  * @brief find the unit vector of the requested non-zero vector
- *        u = [v.x/vector_length(v), v.y/vector_length(v)]
+ *        u = [v.x/vector_magnitude(v), v.y/vector_magnitude(v)]
  *
  * @param vector    the requested vector
  *
@@ -93,4 +98,13 @@ float vector_dot_product(Vector vector1, Vector vector2);
  *
  * @note this function wil return zero-vector if the requested vector is zero-vector
  */
-Vector vector_normalize(Vector vector);
+Vector vector_normalize(Vector vector)
+{
+    float magnitude = vector_magnitude(vector);
+
+    // can't divide by zero
+    if(magnitude == 0.0f) return ZERO_VECTOR;
+
+    Vector result = (Vector){.x = (vector.x/magnitude), .y = (vector.y/magnitude)};
+    return result;
+}

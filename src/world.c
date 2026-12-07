@@ -86,28 +86,28 @@ bool world_is_initialized(World *world)
  *
  * @note this function will add the pointer of the new_object to the queue and not the actual strcuture of that object.
  */
-int world_add_object(World *world, Object *new_object)
-{
-    if(world == NULL || new_object == NULL)
-        return ENGINE_ERROR_NULL_POINTER;
-
-
-    if(!world_is_initialized(world))
-    {
-        world->objects  = malloc(sizeof(Object) * INITIAL_CAPACITY);
-
-        if(world->objects == NULL)
-        {
-            world_destroy(world);
-            return ENGINE_ERROR_OUT_OF_MEMEORY;
-        }
-    }
-
-
-    if(world_is_empty(world))
-    {
-        
-    }
-
-    
-}
+// int world_add_object(World *world, Object *new_object)
+// {
+//     if(world == NULL || new_object == NULL)
+//         return ENGINE_ERROR_NULL_POINTER;
+//
+//
+//     if(!world_is_initialized(world))
+//     {
+//         world->objects  = malloc(sizeof(Object) * INITIAL_CAPACITY);
+//
+//         if(world->objects == NULL)
+//         {
+//             world_destroy(world);
+//             return ENGINE_ERROR_OUT_OF_MEMEORY;
+//         }
+//     }
+//
+//
+//     if(world_is_empty(world))
+//     {
+//
+//     }
+//
+//
+// }
