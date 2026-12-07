@@ -19,7 +19,7 @@ typedef struct Vector {
     float y;
 } Vector;
 
-
+//TODO: FIX RETUN NULL ISSUE, JUST RETURN ZERO VECTOR.
 /**
  * @brief add two vector and return the resulting vector
  *
@@ -33,6 +33,7 @@ typedef struct Vector {
  */
 Vector vector_add(Vector vector1, Vector vector2);
 
+//TODO: FIX RETUN NULL ISSUE, JUST RETURN ZERO VECTOR.
 /**
  * @brief subtract two vector and return the resulting vector
  *
@@ -46,6 +47,7 @@ Vector vector_add(Vector vector1, Vector vector2);
  */
 Vector vector_sub(Vector vector1, Vector vector2);
 
+//TODO: FIX RETUN NULL ISSUE, JUST RETURN ZERO VECTOR.
 /**
  * @brief multiply the requested vector with scalar
  *
@@ -58,6 +60,7 @@ Vector vector_sub(Vector vector1, Vector vector2);
  */
 Vector vector_mult_scalar(Vector vector, float scalar);
 
+//TODO: FIX RETUN NULL ISSUE, JUST RETURN ZERO VECTOR.
 /**
  * @brief find the length of the vector, vector lenght = sqrt(x^2 + y^2)
  *
@@ -70,6 +73,7 @@ Vector vector_mult_scalar(Vector vector, float scalar);
 float vector_length(Vector vector);
 
 
+//TODO: FIX RETUN NULL ISSUE, JUST RETURN ZERO VECTOR.
 /**
  * @brief find the dot product of two vectors
  *
@@ -82,6 +86,7 @@ float vector_length(Vector vector);
  */
 float vector_dot_product(Vector vector1, Vector vector2);
 
+//TODO: FIX RETUN NULL ISSUE, JUST RETURN ZERO VECTOR.
 /**
  * @brief find the unit vector of the requested non-zero vector
  *        u = [v.x/vector_length(v), v.y/vector_length(v)]
