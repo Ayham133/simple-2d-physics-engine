@@ -19,7 +19,7 @@ typedef enum
     ENGINE_ERROR_NULL_POINTER = -1,
     ENGINE_ERROR_INVALID_PARAM = -2,
     ENGINE_ERROR_OUT_OF_MEMEORY = -3,
-    ENGINE_ERROR_WORLD_EMPTY    = -4
+    ENGINE_ERROR_WORLD_EMPTY    =  -4
 }PhysicEngineStatus;
 
 /**
