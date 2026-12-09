@@ -32,7 +32,7 @@ World *world_init()
         return NULL;
 
     new_world->capacity = INITIAL_CAPACITY;
-    new_world->size     =  INITIAL_SIZE;
+    new_world->size     = INITIAL_SIZE;
     new_world->objects  = malloc(sizeof(Object) * INITIAL_CAPACITY);
 
     if(new_world->objects == NULL)
@@ -50,14 +50,9 @@ World *world_init()
  * @param [in] world    The pointer of the requested world.
  *
  * @return  true if the requested is empty.
- * @note    this function will return false if the requested world is null,
- *          or if the requested world is empty.
  */
 bool world_is_empty(World *world)
 {
-    if(world == NULL || world->objects == NULL)
-        return false;
-
     return world->size == 0;
 }
 
@@ -86,28 +81,32 @@ bool world_is_initialized(World *world)
  *
  * @note this function will add the pointer of the new_object to the queue and not the actual strcuture of that object.
  */
-// int world_add_object(World *world, Object *new_object)
-// {
-//     if(world == NULL || new_object == NULL)
-//         return ENGINE_ERROR_NULL_POINTER;
-//
-//
-//     if(!world_is_initialized(world))
-//     {
-//         world->objects  = malloc(sizeof(Object) * INITIAL_CAPACITY);
-//
-//         if(world->objects == NULL)
-//         {
-//             world_destroy(world);
-//             return ENGINE_ERROR_OUT_OF_MEMEORY;
-//         }
-//     }
-//
-//
-//     if(world_is_empty(world))
-//     {
-//
-//     }
-//
-//
-// }
+int world_add_object(World *world, Object *new_object)
+{
+    if(!world_is_initialized(world) || new_object == NULL)
+        return ENGINE_ERROR_NULL_POINTER;
+
+    world->objects[world->size] = *new_object;
+    world->size++;
+
+    return ENGINE_SUCCESS;
+}
+
+/**
+ * @brief Destroy the requested world and free all the memory used by it.
+ *
+ * @param [in] world    Pointer to the requested world.
+ *
+ * @return [void]
+ *
+ * @note this function will return if the requested is null, or if any validation failed.
+ */
+void world_destroy(World **world)
+{
+    if (world == NULL || *world == NULL)
+        return;
+
+    free((*world)->objects);
+    free(*world);
+    *world = NULL;
+}

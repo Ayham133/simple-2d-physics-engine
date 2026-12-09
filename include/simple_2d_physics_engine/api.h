@@ -76,7 +76,7 @@ int world_remove_object(World *world, Object *out_value);
  *
  * @note this function will return if the requested is null, or if any validation failed.
  */
-void world_destroy(World *world);
+void world_destroy(World **world);
 
 #ifdef __cplusplus
 }
