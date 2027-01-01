@@ -41,7 +41,8 @@ TEST(world_add_object_test, WORLD)
 
     ASSERT_TRUE(world->objects[0].position.x == object.position.x);
     ASSERT_TRUE(world->objects[0].position.x == object.position.x);
-    ASSERT_TRUE(world->objects[0].velocity == object.velocity);
+    ASSERT_TRUE(world->objects[0].velocity.x == object.velocity.x);
+    ASSERT_TRUE(world->objects[0].velocity.y == object.velocity.y);
     ASSERT_TRUE(world->objects[0].mass == object.mass);
 
     world_destroy(&world);
@@ -69,8 +70,8 @@ int main(void)
 {
     printf("===Hello, and Welcome to My Test runs===\n");
 
-    filter_suite("WORLD");
-    disable("null_world_add_object_test");
+    // filter_suite("WORLD");
+    // disable("null_world_add_object_test");
     run_all_tests();
     end_tests();
     return EXIT_SUCCESS;
