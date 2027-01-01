@@ -15,11 +15,11 @@ extern "C" {
  */
 typedef enum
 {
-    ENGINE_SUCCESS = 0,
-    ENGINE_ERROR_NULL_POINTER = -1,
-    ENGINE_ERROR_INVALID_PARAM = -2,
+    ENGINE_SUCCESS              =  0,
+    ENGINE_ERROR_NULL_POINTER   = -1,
+    ENGINE_ERROR_INVALID_PARAM  = -2,
     ENGINE_ERROR_OUT_OF_MEMEORY = -3,
-    ENGINE_ERROR_WORLD_EMPTY    =  -4
+    ENGINE_ERROR_WORLD_EMPTY    = -4,
 }PhysicEngineStatus;
 
 /**
@@ -42,6 +42,15 @@ typedef struct Object Object;
  * @note this function will return null if the initialization failed.
  */
 World *world_init();
+
+/**
+ * @brief Create new object, and initialize its values
+ *
+ * @return new_object    return a pointer to the new_object.
+ *
+ * @note this function will return null if the initialization failed.
+ */
+Object *object_init();
 
 /**
  * @brief Add new object to the world

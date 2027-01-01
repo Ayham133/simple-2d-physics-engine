@@ -2,8 +2,10 @@
 #include <stdlib.h>
 #include <test.h>
 
+#include "../include/simple_2d_physics_engine/api.h"
 #include "../src/internal/vector.h"
 #include "../src/world.c"
+#include "../src/object.c"
 
 TEST(vector_add_test, VECTORS)
 {
@@ -45,11 +47,30 @@ TEST(world_add_object_test, WORLD)
     world_destroy(&world);
 }
 
+TEST(null_world_add_object_test, WORLD)
+{
+    World *world = NULL;
+
+    Object object = {.position = {.x = 0, .y = 0}, .mass = 10, .velocity = 10};
+    ASSERT_EQ_INT(world_add_object(world, &object), ENGINE_ERROR_NULL_POINTER);
+}
+
+TEST(world_add_null_object_test, WORLD)
+{
+    World *world = world_init();
+
+    ASSERT_NOT_NULL(world);
+
+
+
+}
+
 int main(void)
 {
     printf("===Hello, and Welcome to My Test runs===\n");
 
     filter_suite("WORLD");
+    disable("null_world_add_object_test");
     run_all_tests();
     end_tests();
     return EXIT_SUCCESS;

@@ -1,6 +1,7 @@
 #ifndef OBJECT_H
 #define OBJECT_H
 
+#include "../../include/simple_2d_physics_engine/api.h"
 #include "vector.h"
 
 typedef struct Object

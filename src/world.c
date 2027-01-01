@@ -4,6 +4,7 @@
 #include "../include/simple_2d_physics_engine/api.h"
 #include "internal/object.h"
 
+
 #define INITIAL_CAPACITY 10
 #define INITIAL_SIZE      0
 
